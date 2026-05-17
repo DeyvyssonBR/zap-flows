@@ -1,0 +1,46 @@
+{
+  "name": "zap-flows",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Zap Flows: painel privado de organização pessoal via WhatsApp.",
+  "packageManager": "npm@11.9.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev:web": "next dev apps/web",
+    "dev:api": "tsx apps/api/src/main.ts",
+    "dev:ai": "python apps/ai-service/main.py",
+    "lint": "npm run typecheck",
+    "verify": "npm run test && npm run typecheck"
+  },
+  "dependencies": {
+    "@nestjs/common": "latest",
+    "@nestjs/config": "latest",
+    "@nestjs/core": "latest",
+    "@nestjs/jwt": "latest",
+    "@nestjs/passport": "latest",
+    "@nestjs/platform-express": "latest",
+    "@nestjs/websockets": "latest",
+    "bullmq": "latest",
+    "exceljs": "^4.4.0",
+    "ioredis": "latest",
+    "lucide-react": "latest",
+    "next": "^16.2.6",
+    "papaparse": "latest",
+    "pg": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "recharts": "latest",
+    "reflect-metadata": "latest",
+    "rxjs": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

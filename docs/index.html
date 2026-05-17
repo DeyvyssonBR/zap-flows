@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zap Flows — Preview</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: rgba(15, 23, 42, .86);
+      --panel-2: rgba(30, 41, 59, .72);
+      --line: rgba(148, 163, 184, .18);
+      --text: #e5edf8;
+      --muted: #94a3b8;
+      --brand: #25d366;
+      --brand-2: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #fb7185;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .45);
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(37, 211, 102, .16), transparent 34%),
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, .16), transparent 34%),
+        linear-gradient(135deg, #05070b 0%, #0b1020 48%, #08111a 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    aside { border-right: 1px solid var(--line); background: rgba(2, 6, 23, .72); padding: 26px 20px; position: sticky; top: 0; height: 100vh; }
+    .logo { display:flex; gap:12px; align-items:center; margin-bottom: 30px; }
+    .logo-mark { width:42px; height:42px; border-radius: 14px; display:grid; place-items:center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#02110a; font-weight:900; box-shadow: 0 12px 30px rgba(37,211,102,.18); }
+    .logo strong { display:block; letter-spacing:-.04em; font-size: 20px; }
+    .logo span { color: var(--muted); font-size: 12px; }
+    nav a { display:flex; justify-content:space-between; align-items:center; color: var(--muted); text-decoration:none; padding: 12px 14px; border-radius: 14px; margin: 4px 0; }
+    nav a.active, nav a:hover { color: var(--text); background: rgba(148, 163, 184, .10); }
+    nav small { color: rgba(148,163,184,.55); }
+    main { padding: 34px; }
+    .hero { border:1px solid var(--line); background: linear-gradient(135deg, rgba(15,23,42,.92), rgba(15,23,42,.62)); border-radius: 30px; padding: 34px; box-shadow: var(--shadow); overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; width:380px; height:380px; right:-100px; top:-150px; border-radius:999px; background: radial-gradient(circle, rgba(37,211,102,.22), transparent 65%); }
+    .eyebrow { color: var(--brand); text-transform: uppercase; font-weight: 800; font-size: 12px; letter-spacing: .14em; }
+    h1 { margin: 12px 0 12px; font-size: clamp(38px, 5vw, 72px); line-height: .92; letter-spacing: -.07em; max-width: 920px; }
+    .lead { color: #b6c4d6; font-size: 19px; line-height: 1.7; max-width: 860px; }
+    .actions { display:flex; flex-wrap:wrap; gap: 12px; margin-top: 24px; }
+    .button { border:1px solid var(--line); padding: 12px 16px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--text); text-decoration:none; font-weight:700; }
+    .button.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #03120a; border:0; }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 22px; }
+    .card { grid-column: span 4; border:1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 22px; box-shadow: 0 14px 45px rgba(0,0,0,.20); }
+    .card.wide { grid-column: span 8; }
+    .card.full { grid-column: 1 / -1; }
+    .card h2 { margin: 0 0 10px; letter-spacing:-.04em; font-size: 24px; }
+    .card h3 { margin: 0 0 8px; letter-spacing:-.03em; font-size: 17px; }
+    .card p, li { color: var(--muted); line-height:1.65; }
+    .pill { display:inline-flex; align-items:center; gap:8px; color:#c7f9d7; background: rgba(37,211,102,.10); border:1px solid rgba(37,211,102,.25); padding: 7px 10px; border-radius:999px; font-size:12px; font-weight:800; margin: 4px 4px 4px 0; }
+    .metric { display:flex; gap:12px; align-items:flex-start; padding: 14px; border:1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.04); margin-top: 10px; }
+    .dot { width:10px; height:10px; border-radius:99px; background: var(--brand); margin-top:7px; box-shadow:0 0 0 6px rgba(37,211,102,.10); flex:none; }
+    .screen { border:1px solid var(--line); border-radius:22px; overflow:hidden; background:#0b1220; }
+    .screen-top { display:flex; gap:7px; padding:12px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.04); }
+    .bubble { width:10px; height:10px; border-radius:50%; background:#64748b; }
+    .mock { display:grid; grid-template-columns: 220px 1fr 280px; min-height: 360px; }
+    .mock-col { border-right:1px solid var(--line); padding:16px; }
+    .mock-col:last-child { border-right:0; }
+    .row { height:42px; border-radius:12px; background:rgba(148,163,184,.10); margin:10px 0; }
+    .row.green { background:rgba(37,211,102,.16); }
+    .row.blue { background:rgba(56,189,248,.14); }
+    .row.small { height:26px; width:70%; }
+    .footer { color: var(--muted); margin: 28px 0 8px; text-align:center; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } aside { position:relative; height:auto; } .card,.card.wide { grid-column: 1/-1; } .mock { grid-template-columns:1fr; } .mock-col { border-right:0; border-bottom:1px solid var(--line); } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="logo"><div class="logo-mark">ZF</div><div><strong>Zap Flows</strong><span>Private Personal Ops</span></div></div>
+      <nav>
+        <a class="active" href="#visao">Visão <small>01</small></a>
+        <a href="#mvp">MVP <small>02</small></a>
+        <a href="#modulos">Módulos <small>03</small></a>
+        <a href="#ux">UX <small>04</small></a>
+        <a href="#stack">Stack <small>05</small></a>
+        <a href="#roadmap">Roadmap <small>06</small></a>
+      </nav>
+    </aside>
+    <main>
+      <section class="hero" id="visao">
+        <div class="eyebrow">Uso pessoal/interno • WhatsApp-first • IA assistiva</div>
+        <h1>Transforme conversas em clareza.</h1>
+        <p class="lead">Zap Flows é um painel privado para organizar WhatsApp, contatos, tarefas, arquivos, planilhas, PDFs, lembretes e acompanhamentos em uma operação pessoal inteligente. Não é disparador, não é SaaS comercial, não usa scraping e não nasce desktop-first.</p>
+        <div class="actions">
+          <a class="button primary" href="#mvp">Ver MVP travado</a>
+          <a class="button" href="./PRODUCT_BLUEPRINT.md">Abrir blueprint</a>
+          <a class="button" href="../README.md">Abrir README</a>
+        </div>
+      </section>
+
+      <section class="grid" id="mvp">
+        <div class="card full"><h2>MVP travado</h2><p>O menor produto útil e premium: organizar conversas, contatos, tarefas, documentos e dados importados com painel pessoal e IA assistiva mínima.</p></div>
+        <div class="card"><h3>Entra</h3><p>Login, inbox pessoal, contatos, tarefas, acompanhamentos, documentos, Data Import Center, Google Sheets, CSV/XLSX, PDF básico, busca, painel pessoal, admin da instância, backups.</p></div>
+        <div class="card"><h3>IA assistiva</h3><p>Resumo de conversa, sugestão de resposta, extração de dados simples, sugestão de próxima ação e classificação por tags com revisão humana.</p></div>
+        <div class="card"><h3>Fica fora</h3><p>Billing, subscription, planos, white-label, agency mode, portal de clientes, omnichannel, app mobile nativo, bot builder complexo, scraping e desktop-first.</p></div>
+      </section>
+
+      <section class="grid" id="modulos">
+        <div class="card wide"><h2>Módulos principais</h2><span class="pill">Inbox pessoal</span><span class="pill">Conversas</span><span class="pill">Contatos</span><span class="pill">Tarefas</span><span class="pill">Acompanhamentos</span><span class="pill">Documentos</span><span class="pill">Importações</span><span class="pill">Painéis pessoais</span><span class="pill">IA assistiva</span><span class="pill">Admin</span><span class="pill">Backups</span></div>
+        <div class="card"><h2>Valor central</h2><p>Centralizar conversa + dado + documento + tarefa + IA em um fluxo pessoal acionável.</p></div>
+        <div class="card"><h3>Data Import Center</h3><p>Google Sheets, CSV, XLSX e PDF entram com preview, mapeamento, deduplicação, validação e histórico de importação.</p></div>
+        <div class="card"><h3>Painéis pessoais</h3><p>Hoje, pendências, conversas importantes, tarefas, acompanhamentos, documentos, importações, tags e qualidade da organização.</p></div>
+        <div class="card"><h3>Admin da instância</h3><p>Status do sistema, integrações, jobs, filas, IA, logs, auditoria, backups, privacidade, tags e templates de importação.</p></div>
+      </section>
+
+      <section class="grid" id="ux">
+        <div class="card full"><h2>Prévia visual do app</h2><div class="screen"><div class="screen-top"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div><div class="mock"><div class="mock-col"><div class="row green"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row blue"></div></div><div class="mock-col"><div class="row small green"></div><div class="row"></div><div class="row"></div><div class="row small"></div><div class="row blue"></div><div class="row"></div></div><div class="mock-col"><div class="row green"></div><div class="row small"></div><div class="row"></div><div class="row blue"></div><div class="row small"></div></div></div></div></div>
+      </section>
+
+      <section class="grid" id="stack">
+        <div class="card"><h2>Next.js</h2><p>Frontend web premium, dashboard, navegação, telas de dados, admin e experiência visual.</p></div>
+        <div class="card"><h2>NestJS</h2><p>API principal, regras de negócio, auth, contatos, tarefas, imports, relatórios, integrações e auditoria.</p></div>
+        <div class="card"><h2>FastAPI</h2><p>IA assistiva, parsing de PDF, extração estruturada, classificação, resumos e processamento especializado.</p></div>
+        <div class="card"><h2>PostgreSQL</h2><p>Fonte de verdade para entidades, histórico, importações, documentos, métricas e auditoria.</p></div>
+        <div class="card"><h2>Redis</h2><p>Filas, cache, rate limit, jobs assíncronos e realtime quando necessário.</p></div>
+        <div class="card"><h2>Storage</h2><p>Anexos, PDFs, exports, arquivos importados e backups com URLs privadas/assinadas no futuro.</p></div>
+      </section>
+
+      <section class="grid" id="roadmap">
+        <div class="card full"><h2>Roadmap de execução</h2><div class="metric"><div class="dot"></div><p><b>Semanas 1-2:</b> base técnica, layout, auth simples, schema, seed e primeiras telas.</p></div><div class="metric"><div class="dot"></div><p><b>Semanas 3-4:</b> contatos, tarefas, acompanhamentos e documentos persistidos.</p></div><div class="metric"><div class="dot"></div><p><b>Semanas 5-6:</b> Data Import Center com CSV/XLSX e painel pessoal inicial.</p></div><div class="metric"><div class="dot"></div><p><b>Semanas 7-8:</b> Google Sheets, PDF básico, IA assistiva e admin da instância.</p></div></div>
+      </section>
+      <p class="footer">Zap Flows — blueprint privado de organização pessoal via WhatsApp.</p>
+    </main>
+  </div>
+</body>
+</html>

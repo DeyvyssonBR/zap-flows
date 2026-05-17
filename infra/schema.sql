@@ -1,0 +1,20 @@
+create extension if not exists "uuid-ossp";
+
+create table accounts (id uuid primary key default uuid_generate_v4(), name text not null, created_at timestamptz not null default now());
+create table users (id uuid primary key default uuid_generate_v4(), account_id uuid not null references accounts(id), email text unique not null, name text not null, role text not null default 'owner', created_at timestamptz not null default now());
+create table workspaces (id uuid primary key default uuid_generate_v4(), account_id uuid not null references accounts(id), name text not null, kind text not null default 'personal');
+create table contacts (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), name text not null, phone text, email text, relation text, source text not null default 'manual', created_at timestamptz not null default now());
+create index contacts_workspace_phone_idx on contacts(workspace_id, phone);
+create table conversations (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), contact_id uuid references contacts(id), channel text not null default 'whatsapp', status text not null default 'open', last_message_at timestamptz);
+create index conversations_workspace_status_idx on conversations(workspace_id, status, last_message_at desc);
+create table messages (id uuid primary key default uuid_generate_v4(), conversation_id uuid not null references conversations(id), external_id text, direction text not null, body text, sent_at timestamptz not null default now());
+create unique index messages_external_idx on messages(conversation_id, external_id) where external_id is not null;
+create table tasks (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), contact_id uuid references contacts(id), title text not null, status text not null default 'pending', priority text not null default 'normal', due_at timestamptz, source_message_id uuid references messages(id));
+create index tasks_workspace_status_due_idx on tasks(workspace_id, status, due_at);
+create table follow_ups (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), contact_id uuid references contacts(id), title text not null, status text not null default 'pending', source text not null default 'manual', created_at timestamptz not null default now());
+create table documents (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), contact_id uuid references contacts(id), filename text not null, mime_type text, storage_key text, extracted_text text, created_at timestamptz not null default now());
+create table tags (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), name text not null, color text);
+create unique index tags_workspace_name_idx on tags(workspace_id, lower(name));
+create table data_import_jobs (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), source text not null, status text not null default 'queued', original_filename text, rows_total int default 0, rows_ok int default 0, rows_error int default 0, created_at timestamptz not null default now());
+create table ai_insights (id uuid primary key default uuid_generate_v4(), workspace_id uuid not null references workspaces(id), subject_type text not null, subject_id uuid not null, kind text not null, content jsonb not null, created_at timestamptz not null default now());
+create table audit_logs (id uuid primary key default uuid_generate_v4(), account_id uuid not null references accounts(id), actor_user_id uuid references users(id), action text not null, entity_type text, entity_id uuid, metadata jsonb, created_at timestamptz not null default now());
